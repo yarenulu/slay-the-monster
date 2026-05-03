@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Educational RPG Quest</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-container">
+        
+        <!-- MAIN MENU -->
+        <div id="menu-screen" class="screen active">
+            <h1>Slay the Monster</h1>
+            <p>Learn English while slaying monsters!</p>
+            <button id="start-btn" class="btn">Start Game</button>
+        </div>
+
+        <!-- CHARACTER SELECTION -->
+        <div id="char-select-screen" class="screen hidden">
+            <h2>Select Your Hero</h2>
+            <div class="char-options">
+                <div class="char-card" data-hero="1">
+                    <img src="assets/user_hero_1_idle.png" alt="Knight">
+                    <p>Sir Wordsmith</p>
+                </div>
+                <div class="char-card" data-hero="2">
+                    <img src="assets/user_hero_2_idle.png" alt="Mage">
+                    <p>Mage Grammatica</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- EXPLORATION AREA -->
+        <div id="game-screen" class="screen hidden">
+            <canvas id="game-canvas" width="800" height="400"></canvas>
+            <div id="ui-overlay">
+                <span id="instruction-text">Use W,A,S,D or Arrows to move right.</span>
+            </div>
+        </div>
+
+        <!-- COMBAT SCREEN -->
+        <div id="combat-screen" class="screen hidden">
+            <!-- Health Bar -->
+            <div id="health-bar-container">
+                <div id="health-bar-fill"></div>
+                <span id="health-text">HP: 3 / 3</span>
+            </div>
+            
+            <div class="combat-top">
+                <div class="player-side">
+                    <img id="combat-player-img" src="" alt="Player">
+                </div>
+                <div class="enemy-side">
+                    <img id="combat-enemy-img" src="" alt="Enemy">
+                </div>
+            </div>
+            <div class="combat-bottom">
+                <div id="question-box">
+                    <h3 id="question-text">Question goes here?</h3>
+                    <div id="answers-container">
+                        <button class="answer-btn" data-index="0">Option A</button>
+                        <button class="answer-btn" data-index="1">Option B</button>
+                        <button class="answer-btn" data-index="2">Option C</button>
+                        <button class="answer-btn" data-index="3">Option D</button>
+                    </div>
+                    <div id="combat-feedback" class="hidden">Correct!</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- WIN SCREEN -->
+        <div id="win-screen" class="screen hidden">
+            <h1>YOU WIN!</h1>
+            <p>You have defeated the monsters and improved your English!</p>
+            <button id="restart-btn" class="btn">Play Again</button>
+        </div>
+
+        <!-- LOSE SCREEN -->
+        <div id="lose-screen" class="screen hidden">
+            <h1 style="color: #c0392b;">YOU LOSE!</h1>
+            <p>The monsters got you. Keep studying and try again!</p>
+            <button id="retry-btn" class="btn">Try Again</button>
+        </div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/combat.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
